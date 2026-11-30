@@ -1,0 +1,62 @@
+# Example profile for a board whose bootloader talks at 115200 and whose application
+# talks at 460800. Copy it to ~/.config/autocom/profiles/myboard.toml
+# (Windows: %APPDATA%\autocom\profiles\myboard.toml) and run:  autocom -p myboard
+
+port = "/dev/ttyUSB0"          # or "COM5", "0403:6001", "/dev/serial/by-id/usb-..."
+baud = 460800
+
+[autobaud]
+enabled = true
+scan = [115200, 460800, 230400]
+wide_scan = true
+
+# Optional: lines the firmware prints right before it changes speed.
+[[autobaud.markers]]
+pattern = "Rebooting"
+baud = 115200
+
+[[autobaud.markers]]
+pattern = "Starting application"
+baud = 460800
+
+[display]
+timestamp = "time"
+silence = true
+silence_threshold = 2.0
+
+[[display.rules]]
+pattern = '(?i)\b(error|fail(ed)?|fault)\b'
+color = "bold red"
+
+[[display.rules]]
+pattern = '(?i)\bwarn(ing)?\b'
+color = "yellow"
+
+[[display.rules]]
+pattern = '^\s*\[boot\]'
+color = "bold cyan"
+
+[log]
+enabled = false
+dir = "~/serial-logs"
+raw = true
+
+[theme]
+banner = "bold bright-green"
+autobaud = "bold bright-yellow"
+timestamp = "bright-blue"
+
+[[keys]]
+key = "F5"
+send = "reboot\r"
+note = "restart the board"
+
+[[keys]]
+key = "alt-b"
+command = ":baud 115200"
+note = "force bootloader speed"
+
+# Let other programs use the board at the same time (see "Sharing the port" in the README).
+[share]
+tcp = ""                       # e.g. "7777"
+pty = ""                       # e.g. "/tmp/ttyAUTOCOM" (Linux, macOS)

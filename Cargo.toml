@@ -1,0 +1,37 @@
+[package]
+name = "autocom"
+version = "0.8.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Serial debug terminal for embedded work: autobaud, timestamps, hex, colors, logging, raw and TUI modes"
+repository = "https://github.com/itwasme-ulrich/autocom"
+readme = "README.md"
+keywords = ["serial", "uart", "terminal", "embedded", "autobaud"]
+categories = ["command-line-utilities", "embedded"]
+publish = false
+
+[dependencies]
+anyhow = "1"
+arboard = { version = "3", default-features = false }
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+crossbeam-channel = "0.5"
+crossterm = "0.29"
+portable-pty = "0.9"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serialport = { version = "4.10", default-features = false }
+toml = "1"
+toml_edit = "0.25.5"
+unicode-width = "0.2"
+vt100 = "0.18"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

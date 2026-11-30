@@ -1,0 +1,14 @@
+# System packages install.sh installs when it builds autocom from source.
+# Format: <package manager>: <packages>        (lines with -optional are only installed
+# when AUTOCOM_WITH_TEST_TOOLS=1: tools for testing without a board)
+# autocom itself needs no system libraries at run time; building needs a C linker and curl (for Rust).
+apt: build-essential curl ca-certificates
+dnf: gcc curl
+pacman: base-devel curl
+apk: build-base curl
+zypper: gcc curl
+apt-optional: socat python3
+dnf-optional: socat python3
+pacman-optional: socat python
+apk-optional: socat python3
+zypper-optional: socat python3
